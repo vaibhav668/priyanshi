@@ -1,93 +1,187 @@
-// All the words live here, so they're easy to tweak without touching any layout code.
+// All personalized content for Priyanshi's belated birthday surprise.
 
-export const NAMES = { her: 'Shivani', me: 'Vaibhav' }
-
-// If you ever find out the exact date, put it here, e.g. { day: 12, month: 10 } (month is 0-based: 0 = Jan).
-// While it's null, the calendar shows the honest truth: a date my brain misplaced.
-export const BIRTHDAY = { day: 27, month: 9 } // 27 October
+export const NAMES = { her: 'Priyanshi', me: 'Vaibhav' }
 
 export const SECTIONS = [
   { id: 'hero', label: 'Opening' },
-  { id: 'forgot', label: 'The date' },
-  { id: 'timeline', label: 'Two days' },
-  { id: 'dossier', label: 'Character file' },
-  { id: 'gallery', label: 'Evidence' },
-  { id: 'cinema', label: 'Cinema' },
-  { id: 'scooty', label: 'Scooty' },
-  { id: 'pocket', label: 'Magic pocket' },
-  { id: 'letter', label: 'The note' },
-  { id: 'finale', label: 'Last surprise' },
-]
-
-export const TIMELINE = [
-  {
-    tag: 'Day 01',
-    title: 'A random Snapchat connection.',
-    body: 'Snapchat decided to introduce two strangers. Neither of us filed a complaint.',
-    chips: ['new connection ✨', 'the first hello', 'mild curiosity'],
-  },
-  {
-    tag: 'Day 02',
-    title: 'Conversations, random topics, and getting to know each other.',
-    body: 'Movies, web series, a fair warning about anger issues, and a scooty-shaped plan for the future.',
-    chips: ['movies 🎬', 'series 📺', 'anger issues ⚠️', 'scooty 🛵'],
-  },
-  {
-    tag: 'Today',
-    title: 'A small birthday surprise, because someone deserves a proper apology.',
-    body: 'A text felt too small for this one. So I built you a little corner of the internet instead.',
-    chips: ['an apology', 'a belated wish', 'one small website 💜'],
-  },
-]
-
-export const DOSSIER = [
-  { key: 'Personality', value: 'Sweet, but claims to have anger issues.', meter: 92, icon: 'Sparkles' },
-  { key: 'Hidden talent', value: 'Making conversations interesting.', meter: 96, icon: 'MessageCircleHeart' },
-  { key: 'Work ethic', value: 'Hardworking.', meter: 98, icon: 'BriefcaseBusiness' },
-  { key: 'Appearance', value: 'Pretty, obviously.', meter: 100, icon: 'Star' },
-  { key: 'Favourite escape', value: 'Movies and web series.', meter: 99, icon: 'Clapperboard' },
-  { key: 'Special ability', value: 'Getting angry and still being adorable about it.', meter: 88, icon: 'Flame' },
-  { key: 'Favourite flower', value: 'Sunflowers. Noted, and this one I’m never forgetting.', meter: 100, icon: 'Flower2' },
-]
-
-export const UNIVERSES = [
-  {
-    id: 'gothic',
-    title: 'The Gothic Universe',
-    hint: 'Wednesday-inspired',
-    caption: 'For the mysterious, slightly dark, and unapologetically different side.',
-    screen: ['#0b0614', '#3b0d4f', '#9b5de5'],
-    accent: '#c4b5fd',
-    tagline: 'Now showing: the mysterious side',
-  },
-  {
-    id: 'campus',
-    title: 'The Campus Universe',
-    hint: 'Off Campus-inspired',
-    caption: 'For the stories that keep you hooked episode after episode.',
-    screen: ['#1a0716', '#7a1d4f', '#f472b6'],
-    accent: '#f9a8d4',
-    tagline: 'Now showing: just one more episode',
-  },
-]
-
-export const SCOOTY_TERMS = [
-  'Learning starts with patience.',
-  'No unnecessary panic.',
-  'Helmet is compulsory.',
-  'Falling in love with riding is encouraged, falling off the scooter is not.',
-  'Future rides are officially pending.',
+  { id: 'letter', label: 'A Little Note' },
+  { id: 'ascii-portrait', label: 'Portrait' },
+  { id: 'six-days', label: 'Six Days' },
+  { id: 'aiml-cafe', label: 'AIML Cafe' },
+  { id: 'diet-coke', label: 'Diet Coke' },
+  { id: 'finale', label: 'Birthday Cake' },
+  { id: 'wishes', label: 'One Last Thing' },
+  { id: 'final-screen', label: 'The End' },
 ]
 
 export const LETTER = [
-  'Hey Shivani,',
-  'First of all, a very happy belated birthday!',
-  'I know this wish is late, and I know I should have remembered the date. It was my mistake, and I’m genuinely sorry. I could blame my short-term memory, but honestly, that’s not an excuse.',
-  'We’ve only been talking for around two days, ever since Snapchat decided to introduce us, and somehow these little conversations have already become something I genuinely enjoy.',
-  'You describe yourself as someone with anger issues, but from what I’ve seen, you’re also a sweet, pretty, hardworking person. Don’t let your own description of yourself hide all the good things about you.',
-  'I hope this new year of your life brings you happiness, achievements, good health, exciting experiences, and everything you’ve been working hard for.',
-  'And please, keep watching your movies and series, keep being a little dramatic about your favourites, and don’t forget that you still owe me a scooty lesson opportunity. One day there will be random rides, questionable navigation decisions, unnecessary stops, and stories to laugh about later.',
-  'I forgot a date, not the fact that you’re someone worth appreciating.',
-  'Happy Birthday once again, Shivani. Stay happy, keep working hard, keep being yourself, and please don’t let your anger issues win every argument.',
-  'P.S. Next time I’ll try remembering the date. No promises about remembering directions, though.',
+  'Okay Priyanshi, first of all, happy belated birthday!',
+  "I know I'm a little late, but I hope you had an amazing day. It's actually funny how we've only been talking for around six days, but somehow you've already become an important name in my everyday conversations.",
+  "From random questions and assignments to Diet Coke discussions, Himalayas plans, and completely unnecessary analyses of your voice, we've managed to cover quite a lot in such a short time.",
+  "You're my first year junior, after all. And honestly, I'm glad we started talking.",
+  "I hope this year brings you everything you've been wishing for, lots of happiness, good people, great music, unlimited Diet Coke and maybe that little mountain library you've been dreaming about.",
+  "Stay the same, keep smiling, and please don't stop being this effortlessly funny.",
+  'Once again, happy belated birthday, Priyanshi!',
+]
+
+// Unified Six-Day Floating Chat Experience (preserving original wording & all moments)
+export const SIX_DAY_CHAT = [
+  {
+    id: 'm1-a',
+    day: 'Day 1 — The Introduction Question',
+    sender: 'her',
+    text: 'Do you really don’t take intro of juniors? 😭',
+    reaction: '😭',
+  },
+  {
+    id: 'm1-b',
+    day: 'Day 1 — The Introduction Question',
+    sender: 'me',
+    text: 'Noii konhi le boring juniors ka intro but i am interested in taking your intro and will aslo give you my intro.',
+    typing: true,
+    note: 'Priorities were clearly sorted that day.',
+    reaction: '😼',
+  },
+  {
+    id: 'm2-a',
+    day: 'Day 2 — The Assignment Deal',
+    sender: 'her',
+    text: 'Mujhse assignment krwaoge aap?',
+  },
+  {
+    id: 'm2-b',
+    day: 'Day 2 — The Assignment Deal',
+    sender: 'me',
+    text: 'Your smile is enough for me. Nothing more than that I want from you.',
+    typing: true,
+    special: 'smile',
+  },
+  {
+    id: 'm3-a',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'her',
+    text: 'What is your music taste?',
+  },
+  {
+    id: 'm3-b',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'me',
+    text: 'My fav is Lana Del Rey, but from now your voice is my fav.',
+    typing: true,
+    reaction: '😼',
+  },
+  {
+    id: 'm3-c',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'me',
+    text: 'Your voice is too sweet. Do you sing?',
+    typing: true,
+  },
+  {
+    id: 'm3-d',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'her',
+    text: 'Not tried.',
+    typing: true,
+  },
+  {
+    id: 'm3-e',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'me',
+    text: "It's okay, you'll sing in front of me.",
+    typing: true,
+    reaction: '😼',
+  },
+  {
+    id: 'm3-f',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'me',
+    text: 'Yr like jb apki voice suni toh main aise hi randomly sochra ki... like jese chote babies hote h na, rote h, jb aap kuch bologii bhi unke samne toh chup chap so jayenge. Wese hi.',
+    typing: true,
+  },
+  {
+    id: 'm3-g',
+    day: 'Day 3 — Music Confession & Cute Voice Analysis',
+    sender: 'her',
+    text: '😭😭 ye analysis tohhh kuch tagdi boldiiii apne',
+    typing: true,
+    reaction: '😭',
+  },
+  {
+    id: 'm4-a',
+    day: 'Day 4 — Stage Sighting (The IEEE Day Incident)',
+    sender: 'system',
+    text: 'You told me you had seen me for the first time on stage during IEEE Day.',
+  },
+  {
+    id: 'm4-b',
+    day: 'Day 4 — Stage Sighting (The IEEE Day Incident)',
+    sender: 'me',
+    text: "Honestly, God did a good thing by not letting me notice you from the stage that day. Otherwise, my entire focus would've shifted towards you, and I would've completely zoned out.",
+    typing: true,
+    reaction: '😼',
+  },
+  {
+    id: 'm5-a',
+    day: 'Day 5 — Himalayas and the Little Library',
+    sender: 'me',
+    text: 'Haha, ab toh mujhe koi Himalayas pe bhej do bas chupchaap 😁🙂‍↕️',
+  },
+  {
+    id: 'm5-b',
+    day: 'Day 5 — Himalayas and the Little Library',
+    sender: 'her',
+    text: 'Mujhe bhii pahado pe ek aisi jgh jha ek chotu si library ho cozy sa living space plus baking kr skuuu 😭😭',
+    typing: true,
+    reaction: '😭',
+  },
+  {
+    id: 'm5-c',
+    day: 'Day 5 — Himalayas and the Little Library',
+    sender: 'me',
+    text: "Now I've decided that I'm opening an AIML Cafe in this college. I'll hire you, and we'll work together there. Your responsibilities will include baking and keeping the cafe alive.",
+    typing: true,
+  },
+  {
+    id: 'm5-d',
+    day: 'Day 5 — Himalayas and the Little Library',
+    sender: 'her',
+    text: "We'll get AIML Cafe before AIML Dept 😭😂",
+    typing: true,
+    reaction: '😂',
+  },
+  {
+    id: 'm5-e',
+    day: 'Day 5 — Himalayas and the Little Library',
+    sender: 'me',
+    text: 'Sunne mein toh bura lag raha hai khair mujhe 🤧 but funny toh hai ngl 😂😁',
+    typing: true,
+    special: 'himalayas',
+    reaction: '🤧',
+  },
+  {
+    id: 'm6-a',
+    day: 'Day 6 — The Pending Kurkure Momos Plan',
+    sender: 'me',
+    text: 'One thing we seriously need to stop postponing... Our Kurkure momos date at Snooker is still pending!',
+  },
+  {
+    id: 'm6-b',
+    day: 'Day 6 — The Pending Kurkure Momos Plan',
+    sender: 'me',
+    text: "Let's go one day. Consider it your birthday party, but this time I'm giving you the treat as a birthday gift.",
+    typing: true,
+    special: 'momos',
+    reaction: '😼',
+  },
+]
+
+export const WISHES = [
+  'Six days might not sound like a long time, but sometimes it’s enough to make someone a familiar part of your everyday routine.',
+  'Maybe it looks a bit crazy, but personally I live in the moment—whatever I really feel, I just express it.',
+  'Honestly, kaash hum dono first year mein hote… but it’s fine, being your senior still turned out pretty cool.',
+  'I hope you keep smiling, keep exploring, keep baking, and someday actually find that little library in the mountains.',
+  'And whenever that AIML Cafe happens, don’t forget that you already have a job there.',
+  'Happy Belated Birthday, my first year junior!',
+  'Stay happy, stay crazy, and keep being you. 😼',
 ]

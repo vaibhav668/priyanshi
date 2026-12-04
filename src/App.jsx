@@ -1,20 +1,23 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import Hero from './sections/Hero'
-import Forgot from './sections/Forgot'
-import Timeline from './sections/Timeline'
-import Dossier from './sections/Dossier'
-import Gallery from './sections/Gallery'
-import Cinema from './sections/Cinema'
-import Scooty from './sections/Scooty'
-import Pocket from './sections/Pocket'
 import Letter from './sections/Letter'
+import AsciiPortrait from './sections/AsciiPortrait'
+import SixDaysChat from './sections/SixDaysChat'
+import AimlCafe from './sections/AimlCafe'
+import DietCoke from './sections/DietCoke'
 import Finale from './sections/Finale'
+import Wishes from './sections/Wishes'
+import FinalScreen from './sections/FinalScreen'
 import ProgressRail from './components/ui/ProgressRail'
 import MusicToggle from './components/ui/MusicToggle'
 
-// Canvas textures are painted with web fonts, so make sure those fonts are loaded first.
-const CANVAS_FONTS = ['700 84px "Caveat"', '600 34px "Cormorant Garamond"', 'italic 600 44px "Cormorant Garamond"', '500 16px "Inter"']
+const CANVAS_FONTS = [
+  '700 84px "Caveat"',
+  '600 34px "Cormorant Garamond"',
+  'italic 600 44px "Cormorant Garamond"',
+  '500 16px "Inter"',
+]
 
 function useFontsReady(timeout = 2500) {
   const [ready, setReady] = useState(false)
@@ -42,15 +45,15 @@ function useFontsReady(timeout = 2500) {
 function Preloader() {
   return (
     <motion.div
-      className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-night-950"
-      exit={{ opacity: 0, transition: { duration: 0.8 } }}
+      className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-cream-50"
+      exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
       <motion.span
-        className="h-12 w-12 rounded-full border-2 border-lilac-300/20 border-t-lilac-300"
+        className="h-11 w-11 rounded-full border-2 border-pink-200 border-t-crimson-500"
         animate={{ rotate: 360 }}
         transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
       />
-      <p className="eyebrow">Setting the stage</p>
+      <p className="eyebrow">Wrapping your little surprise</p>
     </motion.div>
   )
 }
@@ -59,7 +62,6 @@ export default function App() {
   const fontsReady = useFontsReady()
   const [opened, setOpened] = useState(false)
 
-  // Keep the page still until the envelope is opened, so the story starts at the beginning.
   useEffect(() => {
     const root = document.documentElement
     if (!opened) {
@@ -78,8 +80,14 @@ export default function App() {
   const handleOpen = useCallback(() => {
     setOpened(true)
     window.requestAnimationFrame(() =>
-      window.requestAnimationFrame(() => document.getElementById('forgot')?.scrollIntoView({ behavior: 'smooth', block: 'start' })),
+      window.requestAnimationFrame(() =>
+        document.getElementById('letter')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      ),
     )
+  }, [])
+
+  const handleReplay = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
   return (
@@ -90,15 +98,14 @@ export default function App() {
         {fontsReady && <Hero opened={opened} onOpen={handleOpen} />}
         {opened && (
           <>
-            <Forgot />
-            <Timeline />
-            <Dossier />
-            <Gallery />
-            <Cinema />
-            <Scooty />
-            <Pocket />
             <Letter />
+            <AsciiPortrait />
+            <SixDaysChat />
+            <AimlCafe />
+            <DietCoke />
             <Finale />
+            <Wishes />
+            <FinalScreen onReplay={handleReplay} />
           </>
         )}
       </main>

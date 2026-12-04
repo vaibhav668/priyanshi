@@ -3,13 +3,11 @@ import { Music2, VolumeX } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AmbientEngine } from '../../lib/ambient'
 
-const SONG = `${import.meta.env.BASE_URL}music/background.m4a`
-const TARGET_VOLUME = 0.7
+const SONG = `${import.meta.env.BASE_URL}music/background.mp3`
+const TARGET_VOLUME = 0.65
 
-// The song starts as soon as the browser allows it: immediately if autoplay is permitted,
-// otherwise on the visitor's very first tap (usually "Open your little surprise").
-// The button lets her turn it off at any time.
-// If the song can't play at all, a soft generated ambient pad is used instead.
+// Starts automatically after loading if the browser allows autoplay,
+// or on the visitor's first tap/click (e.g. "Open your little surprise").
 export default function MusicToggle() {
   const audio = useRef(null)
   const ambient = useRef(null)
@@ -45,7 +43,6 @@ export default function MusicToggle() {
     return audio.current
   }
 
-  // play() must be called synchronously inside a tap handler for iOS to allow sound.
   const start = async ({ fallback = true } = {}) => {
     const el = getAudio()
     el.volume = 0
@@ -53,12 +50,10 @@ export default function MusicToggle() {
     setLoading(true)
     try {
       await attempt
-      fadeTo(el, TARGET_VOLUME, 1800)
+      fadeTo(el, TARGET_VOLUME, 1500)
       return true
     } catch (err) {
-      // autoplay blocked before any tap: just wait for the first interaction
       if (!fallback || err?.name === 'NotAllowedError') return false
-      // song unavailable: fall back to the generated ambient music
       try {
         if (!ambient.current) ambient.current = new AmbientEngine()
         await ambient.current.start()
@@ -74,7 +69,7 @@ export default function MusicToggle() {
   const stop = () => {
     ambient.current?.stop()
     const el = audio.current
-    if (el && !el.paused) fadeTo(el, 0, 700, () => el.pause())
+    if (el && !el.paused) fadeTo(el, 0, 600, () => el.pause())
   }
 
   const toggle = async () => {
@@ -84,11 +79,11 @@ export default function MusicToggle() {
       setOn(false)
     } else {
       setOn(true)
-      await start()
+      const ok = await start()
+      if (!ok) setOn(false)
     }
   }
 
-  // Pause when she switches apps or locks the phone; resume only if it was playing.
   useEffect(() => {
     const onVis = () => {
       if (!on) return
@@ -104,7 +99,7 @@ export default function MusicToggle() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on])
 
-  // Auto-start: try right away, otherwise on the first tap / key press anywhere on the page.
+  // Auto-start after loading: immediately if allowed, otherwise on first interaction.
   useEffect(() => {
     let cancelled = false
     const events = ['click', 'touchend', 'keydown']
@@ -144,18 +139,18 @@ export default function MusicToggle() {
       onClick={toggle}
       aria-pressed={on}
       aria-label={on ? 'Turn music off' : 'Turn music on'}
-      className="glass fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3.5 text-sm text-lilac-200 md:right-5 md:top-5"
+      className="glass fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3.5 text-sm text-cocoa-700 transition-colors hover:text-crimson-600 md:right-5 md:top-5"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={on ? 'on' : 'off'} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }}>
-          {on ? <Music2 size={18} /> : <VolumeX size={18} />}
+          {on ? <Music2 size={17} /> : <VolumeX size={17} />}
         </motion.span>
       </AnimatePresence>
       <span className="flex items-end gap-[3px]" aria-hidden>
         {[0, 1, 2, 3].map((i) => (
           <motion.span
             key={i}
-            className="block w-[3px] rounded-full bg-lilac-300"
+            className="block w-[3px] rounded-full bg-crimson-500"
             animate={on && !loading ? { height: [4, 14, 6, 12, 4] } : { height: 4 }}
             transition={on && !loading ? { duration: 1.4, repeat: Infinity, delay: i * 0.18, ease: 'easeInOut' } : { duration: 0.3 }}
           />

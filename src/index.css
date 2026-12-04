@@ -6,29 +6,33 @@
   --font-hand: "Caveat", "Segoe Print", cursive;
   --font-type: "Special Elite", ui-monospace, "Courier New", monospace;
 
-  --color-night-950: #04030d;
-  --color-night-900: #07051a;
-  --color-night-800: #0e0a2b;
-  --color-night-700: #171040;
-  --color-plum-500: #7c3aed;
-  --color-lilac-200: #ddd6fe;
-  --color-lilac-300: #c4b5fd;
-  --color-lilac-400: #a78bfa;
-  --color-rose-300: #f9a8d4;
-  --color-ember-300: #fcd38d;
-  --color-silver-200: #e5e4f0;
-  --color-paper: #f6ecd9;
-  --color-ink: #2b1d3a;
+  /* Cozy palette: cream, warm beige, soft pink, muted brown, subtle red */
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #faf3e8;
+  --color-beige-200: #f2e4d3;
+  --color-beige-300: #e5cfb8;
+  --color-pink-100: #fce7eb;
+  --color-pink-200: #f9d0d9;
+  --color-pink-300: #f1aab9;
+  --color-crimson-400: #d95d67;
+  --color-crimson-500: #b83b48;
+  --color-crimson-600: #962b37;
+  --color-cocoa-400: #9b7a69;
+  --color-cocoa-500: #7c5c4c;
+  --color-cocoa-700: #4d352a;
+  --color-cocoa-900: #2f1f18;
+  --color-paper: #fbf2e3;
+  --color-ink: #38251d;
 }
 
 :root {
-  color-scheme: dark;
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(221, 214, 254, 0.14);
+  color-scheme: light;
+  --glass: rgba(255, 250, 244, 0.78);
+  --glass-border: rgba(124, 92, 76, 0.16);
 }
 
 html {
-  background: var(--color-night-950);
+  background: var(--color-cream-50);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -42,8 +46,8 @@ html.locked body {
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--color-night-950);
-  color: var(--color-silver-200);
+  background: var(--color-cream-50);
+  color: var(--color-cocoa-900);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -55,8 +59,8 @@ body {
 }
 
 ::selection {
-  background: rgba(167, 139, 250, 0.4);
-  color: #fff;
+  background: rgba(241, 170, 185, 0.45);
+  color: var(--color-cocoa-900);
 }
 
 button {
@@ -65,99 +69,74 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lilac-300);
+  outline: 2px solid var(--color-crimson-500);
   outline-offset: 3px;
   border-radius: 8px;
 }
 
-/* ---------- reusable surfaces ---------- */
-.glass {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+/* ---------- reusable cozy surfaces ---------- */
+.cozy-card {
+  background: linear-gradient(155deg, rgba(255, 252, 248, 0.92), rgba(250, 240, 229, 0.85));
+  border: 1px solid rgba(124, 92, 76, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 18px 44px -22px rgba(77, 53, 42, 0.22),
+    0 2px 10px -2px rgba(184, 59, 72, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.text-shimmer {
-  background: linear-gradient(100deg, #e9e3ff 0%, #c4b5fd 30%, #f5d0fe 50%, #c4b5fd 70%, #e9e3ff 100%);
-  background-size: 220% 100%;
+.glass {
+  background: rgba(255, 249, 242, 0.82);
+  border: 1px solid rgba(124, 92, 76, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px -14px rgba(77, 53, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.text-warm-accent {
+  background: linear-gradient(105deg, #962b37 0%, #c8525e 45%, #7c5c4c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 7s linear infinite;
 }
 
-@keyframes shimmer {
-  to { background-position: -220% 0; }
-}
-
-.glow-btn {
+.warm-btn {
   position: relative;
-  isolation: isolate;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(192, 38, 211, 0.75));
-  box-shadow: 0 0 0 1px rgba(233, 213, 255, 0.35) inset, 0 10px 40px -8px rgba(168, 85, 247, 0.75);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: linear-gradient(135deg, #b83b48, #962b37);
+  color: #fffaf5;
+  box-shadow:
+    0 10px 28px -10px rgba(150, 43, 55, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
-.glow-btn::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--angle, 0deg), #a78bfa, #f0abfc, #fcd38d, #a78bfa);
-  filter: blur(10px);
-  opacity: 0.55;
-  z-index: -1;
-  animation: spin-angle 5s linear infinite;
+.warm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 36px -10px rgba(150, 43, 55, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.glow-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(233, 213, 255, 0.5) inset, 0 16px 50px -8px rgba(168, 85, 247, 0.9); }
-.glow-btn:active { transform: translateY(0) scale(0.98); }
-
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes spin-angle { to { --angle: 360deg; } }
-
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+.warm-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* section eyebrow label */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-lilac-300);
+  color: var(--color-crimson-500);
 }
-
-/* ---------- film strip ---------- */
-.film-strip {
-  --hole: rgba(4, 3, 13, 0.95);
-  background:
-    radial-gradient(circle at 50% 50%, var(--hole) 38%, transparent 40%) top left / 22px 12px repeat-x,
-    radial-gradient(circle at 50% 50%, var(--hole) 38%, transparent 40%) bottom left / 22px 12px repeat-x,
-    #16112b;
-  padding: 16px 0;
-}
-@keyframes marquee { to { transform: translateX(-50%); } }
-.animate-marquee { animation: marquee 38s linear infinite; }
 
 /* ---------- letter paper ---------- */
 .paper {
   background-color: var(--color-paper);
   background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.65), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(170, 120, 70, 0.18), transparent 60%),
-    radial-gradient(ellipse at 0% 100%, rgba(150, 100, 60, 0.12), transparent 50%);
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(190, 140, 105, 0.16), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(241, 170, 185, 0.15), transparent 50%);
   color: var(--color-ink);
   position: relative;
 }
@@ -166,13 +145,12 @@ button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.28;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   border-radius: inherit;
 }
 
-/* ruled lines that match the handwriting line-height */
 .ruled {
   --lh: 34px;
   line-height: var(--lh);
@@ -180,16 +158,15 @@ button {
     to bottom,
     transparent 0,
     transparent calc(var(--lh) - 1px),
-    rgba(110, 90, 160, 0.16) calc(var(--lh) - 1px),
-    rgba(110, 90, 160, 0.16) var(--lh)
+    rgba(124, 92, 76, 0.14) calc(var(--lh) - 1px),
+    rgba(124, 92, 76, 0.14) var(--lh)
   );
   background-position: 0 6px;
 }
 @media (min-width: 640px) {
-  .ruled { --lh: 40px; }
+  .ruled { --lh: 38px; }
 }
 
-/* word-by-word handwriting reveal */
 .ink-word {
   display: inline-block;
   opacity: 0;
@@ -201,6 +178,14 @@ button {
 }
 @keyframes ink {
   to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
 }
 
 /* ---------- reduced motion ---------- */

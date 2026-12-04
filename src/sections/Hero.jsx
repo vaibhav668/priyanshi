@@ -1,162 +1,200 @@
-import { lazy, useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, MailOpen } from 'lucide-react'
-import LazyCanvas from '../components/ui/LazyCanvas'
-import CssStars from '../components/ui/CssStars'
-import { getDeviceProfile } from '../lib/device'
+import { ArrowRight, Cake, Coffee, MailOpen, Sparkles } from 'lucide-react'
 
-const HeroScene = lazy(() => import('../components/three/HeroScene'))
+const lineVariants = {
+  hidden: { opacity: 0, y: 18, filter: 'blur(6px)' },
+  show: (d) => ({
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { delay: d, duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+  }),
+}
 
-function CssEnvelope({ open }) {
+function CozyEnvelope({ open, onClick }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: 900 }}>
-      <motion.div
-        className="relative h-[150px] w-[240px]"
-        animate={open ? { y: 40 } : { y: [0, -10, 0] }}
-        transition={open ? { duration: 0.8 } : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+    <div className="relative flex items-center justify-center py-4" style={{ perspective: 900 }}>
+      <motion.button
+        type="button"
+        onClick={onClick}
+        aria-label="Open envelope"
+        className="relative h-[146px] w-[240px] cursor-pointer focus-visible:outline-none"
+        animate={open ? { y: 18, scale: 0.96 } : { y: [0, -8, 0] }}
+        transition={open ? { duration: 0.6 } : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <div className="absolute inset-0 rounded-md bg-[#c9bcea] shadow-[0_0_80px_rgba(139,92,246,0.55)]" />
+        {/* Envelope back */}
+        <div className="absolute inset-0 rounded-xl bg-beige-300 shadow-[0_24px_60px_-20px_rgba(77,53,42,0.35)]" />
+        {/* Letter peeking out */}
         <motion.div
-          className="paper absolute inset-x-3 top-3 flex h-[120px] flex-col items-center justify-center rounded"
-          animate={open ? { y: -120 } : { y: 0 }}
-          transition={{ duration: 0.9, delay: open ? 0.7 : 0 }}
+          className="paper absolute inset-x-3 top-3 flex h-[116px] flex-col items-center justify-center rounded-lg border border-cocoa-400/20 shadow-sm"
+          animate={open ? { y: -88 } : { y: 0 }}
+          transition={{ duration: 0.85, delay: open ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="font-display text-sm text-plum-500">for</span>
-          <span className="font-hand text-4xl">Shivani</span>
+          <span className="font-display text-xs tracking-[0.2em] uppercase text-crimson-500">for my first year junior</span>
+          <span className="font-hand mt-0.5 text-4xl text-cocoa-900">Priyanshi</span>
         </motion.div>
+        {/* Envelope front */}
         <div
-          className="absolute inset-0 rounded-md bg-[#ddd3f5]"
+          className="absolute inset-0 rounded-xl bg-cream-100 border border-cocoa-400/20"
           style={{ clipPath: 'polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%)' }}
         />
+        {/* Envelope flap */}
         <motion.div
-          className="absolute inset-x-0 top-0 h-[95px] origin-top bg-[#d2c5f0]"
+          className="absolute inset-x-0 top-0 h-[92px] origin-top rounded-t-xl bg-beige-200 border-t border-cocoa-400/15"
           style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)', transformStyle: 'preserve-3d' }}
           animate={open ? { rotateX: 180 } : { rotateX: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
         />
-      </motion.div>
+        {/* Red wax seal */}
+        <motion.div
+          className="absolute left-1/2 top-[56%] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-crimson-500 text-xs text-cream-50 shadow-md"
+          animate={open ? { opacity: 0, scale: 0.5 } : { opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35 }}
+        >
+          😼
+        </motion.div>
+      </motion.button>
     </div>
   )
 }
 
-const lineVariants = {
-  hidden: { opacity: 0, y: 18, filter: 'blur(8px)' },
-  show: (d) => ({ opacity: 1, y: 0, filter: 'blur(0px)', transition: { delay: d, duration: 1.1, ease: [0.22, 1, 0.36, 1] } }),
-}
-
 export default function Hero({ opened, onOpen }) {
-  const profile = getDeviceProfile()
   const [opening, setOpening] = useState(false)
 
   const begin = useCallback(() => {
     if (opening) return
     setOpening(true)
-  }, [opening])
-
-  // let the envelope animation play, then hand over to the rest of the experience
-  useEffect(() => {
-    if (!opening || opened) return undefined
-    const t = window.setTimeout(onOpen, profile.reducedMotion ? 300 : 3000)
-    return () => window.clearTimeout(t)
-  }, [opening, opened, onOpen, profile.reducedMotion])
-
-  const fallback = (
-    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#1d1245_0%,#05030f_70%)]">
-      <CssStars count={70} />
-      <div className="absolute right-[12%] top-[10%] h-24 w-24 rounded-full bg-[#ddd6fe] shadow-[0_0_80px_30px_rgba(167,139,250,0.35)]" />
-      <CssEnvelope open={opening} />
-    </div>
-  )
+    window.setTimeout(onOpen, 1150)
+  }, [opening, onOpen])
 
   return (
-    <section id="hero" className="relative h-[100svh] min-h-[560px] w-full overflow-hidden">
-      <LazyCanvas eager className="absolute inset-0" camera={{ position: [0, 0, 6], fov: 45 }} fallback={fallback}>
-        <HeroScene opening={opening} onEnvelopeClick={begin} />
-      </LazyCanvas>
+    <section
+      id="hero"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[radial-gradient(ellipse_at_top,_#fce7eb_0%,_#fdfaf5_48%,_#f2e4d3_100%)] px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(4.5rem,env(safe-area-inset-top))] text-center"
+    >
+      {/* Floating decorative cozy elements */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <motion.div
+          className="absolute left-[8%] top-[18%] flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100/80 text-crimson-500 shadow-sm"
+          animate={{ y: [0, -14, 0], rotate: [-4, 4, -4] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <Cake size={22} />
+        </motion.div>
+        <motion.div
+          className="absolute right-[10%] top-[22%] flex h-11 w-11 items-center justify-center rounded-full bg-beige-200/90 text-cocoa-700 shadow-sm"
+          animate={{ y: [0, 12, 0], rotate: [3, -5, 3] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+        >
+          <Coffee size={20} />
+        </motion.div>
+        <motion.div
+          className="absolute bottom-[18%] left-[12%] hidden h-10 w-10 items-center justify-center rounded-full bg-cream-100/90 text-crimson-400 shadow-sm sm:flex"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        >
+          <Sparkles size={18} />
+        </motion.div>
+        <motion.span
+          className="absolute bottom-[22%] right-[12%] hidden text-2xl sm:block"
+          animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+        >
+          😼
+        </motion.span>
+      </div>
 
-      {/* cinematic vignette + letterbox gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(4,3,13,0.85)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-night-950 to-transparent" />
-
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(4.5rem,env(safe-area-inset-top))] text-center">
+      {/* Top copy */}
+      <div className="relative z-10 flex max-w-2xl flex-col items-center gap-3">
         <AnimatePresence mode="wait">
           {!opening ? (
-            <motion.div key="intro" className="flex flex-col items-center gap-3" exit={{ opacity: 0, y: -20, transition: { duration: 0.5 } }}>
-              <motion.p variants={lineVariants} initial="hidden" animate="show" custom={0.4} className="eyebrow">
-                A little late, but never forgotten
+            <motion.div key="intro" className="flex flex-col items-center gap-3" exit={{ opacity: 0, y: -12, transition: { duration: 0.35 } }}>
+              <motion.p variants={lineVariants} initial="hidden" animate="show" custom={0.15} className="eyebrow">
+                A little late, but definitely not forgotten!
               </motion.p>
               <motion.h1
                 variants={lineVariants}
                 initial="hidden"
                 animate="show"
-                custom={0.9}
-                className="font-display max-w-3xl text-[2.05rem] font-semibold leading-[1.08] text-white sm:text-5xl md:text-6xl text-balance"
+                custom={0.35}
+                className="font-display text-[2.3rem] font-bold leading-[1.08] text-cocoa-900 sm:text-5xl md:text-6xl text-balance"
               >
-                Some apologies deserve more than just a <span className="text-shimmer italic">text message.</span>
+                Happy Belated Birthday, <span className="text-warm-accent italic">Priyanshi!</span> 🎂
               </motion.h1>
+              <motion.p
+                variants={lineVariants}
+                initial="hidden"
+                animate="show"
+                custom={0.55}
+                className="max-w-lg text-base leading-relaxed text-cocoa-700/90 sm:text-lg text-pretty"
+              >
+                To the person who somehow became an important name in just six days.
+              </motion.p>
+              <motion.span
+                variants={lineVariants}
+                initial="hidden"
+                animate="show"
+                custom={0.7}
+                className="inline-block rounded-full border border-crimson-400/25 bg-pink-100/80 px-3.5 py-1 text-xs font-medium text-crimson-600"
+              >
+                11 months late for Jan 1, or 1 month early for the next one — pick whichever sounds better 😼
+              </motion.span>
             </motion.div>
           ) : (
             <motion.div
               key="opened"
               className="flex flex-col items-center gap-2"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0, transition: { delay: 1.6, duration: 1 } }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.5 } }}
             >
-              <p className="eyebrow">The envelope is open</p>
-              <h1 className="font-display text-4xl font-semibold text-white sm:text-6xl">
-                Happy belated birthday, <span className="text-shimmer italic">Shivani.</span>
+              <p className="eyebrow">Here we go</p>
+              <h1 className="font-display text-3xl font-bold text-cocoa-900 sm:text-5xl">
+                Six days, a few inside jokes, and one <span className="text-warm-accent italic">late wish.</span>
               </h1>
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
 
+      {/* Center envelope */}
+      <motion.div
+        className="relative z-10 my-2"
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.5, duration: 0.7 }}
+      >
+        <CozyEnvelope open={opening || opened} onClick={begin} />
+      </motion.div>
+
+      {/* Bottom CTA */}
+      <div className="relative z-10 flex flex-col items-center gap-4">
         <AnimatePresence mode="wait">
-          {!opening ? (
-            <motion.div key="cta" className="flex flex-col items-center gap-6" exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.4 } }}>
-              <motion.p variants={lineVariants} initial="hidden" animate="show" custom={2} className="max-w-md text-base text-lilac-200/85 sm:text-lg">
-                Hey Shivani, this little corner of the internet is for you.
-              </motion.p>
-              <motion.button
-                variants={lineVariants}
-                initial="hidden"
-                animate="show"
-                custom={2.7}
-                onClick={begin}
-                className="glow-btn pointer-events-auto flex min-h-14 items-center gap-3 rounded-full px-7 py-4 text-base font-medium text-white"
-              >
-                <MailOpen size={20} />
-                Open your little surprise
-              </motion.button>
-            </motion.div>
-          ) : (
-            <motion.a
-              key="scroll"
-              href="#forgot"
-              className="pointer-events-auto flex flex-col items-center gap-1 text-sm text-lilac-200/80"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: opened ? 1 : 0 }}
-              transition={{ duration: 0.8 }}
+          {!opening && !opened ? (
+            <motion.button
+              key="open-btn"
+              onClick={begin}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0, transition: { delay: 0.75, duration: 0.7 } }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="warm-btn flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3 text-base font-medium"
             >
-              Keep scrolling, it’s all yours
-              <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
-                <ChevronDown size={22} />
-              </motion.span>
-            </motion.a>
+              <MailOpen size={18} />
+              <span>Open your little surprise</span>
+              <ArrowRight size={17} />
+            </motion.button>
+          ) : (
+            <motion.p
+              key="scroll-hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-sm font-medium text-cocoa-500"
+            >
+              Scroll down to explore ↓
+            </motion.p>
           )}
         </AnimatePresence>
       </div>
-
-      {/* lavender flash as the letter comes out */}
-      <AnimatePresence>
-        {opening && !opened && (
-          <motion.div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(237,233,254,0.55),transparent_60%)]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 0, 0.9, 0] }}
-            transition={{ duration: 3, times: [0, 0.55, 0.8, 1] }}
-          />
-        )}
-      </AnimatePresence>
     </section>
   )
 }
