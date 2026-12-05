@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { MessageCircle, Pause, Play, RotateCcw, Send, Smile, Sparkles, Utensils } from 'lucide-react'
 import SectionHeading from '../components/ui/SectionHeading'
 import { SIX_DAY_CHAT } from '../lib/content'
@@ -44,10 +44,12 @@ function MountainLibraryMini() {
 }
 
 export default function SixDaysChat() {
-  const [visibleCount, setVisibleCount] = useState(2)
+  const [visibleCount, setVisibleCount] = useState(1)
   const [isTyping, setIsTyping] = useState(false)
   const [autoPlay, setAutoPlay] = useState(true)
   const [dealAccepted, setDealAccepted] = useState(false)
+  const sectionRef = useRef(null)
+  const isInView = useInView(sectionRef, { once: true, amount: 0.25 })
   const scrollRef = useRef(null)
   const timerRef = useRef(null)
   const autoRef = useRef(null)
@@ -59,10 +61,10 @@ export default function SixDaysChat() {
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
   }, [visibleCount, isTyping])
 
-  // Auto-advance typing animation when autoPlay is active
+  // Auto-advance typing animation only after the user reaches this section
   useEffect(() => {
     window.clearTimeout(autoRef.current)
-    if (!autoPlay || !hasMore || isTyping) return undefined
+    if (!isInView || !autoPlay || !hasMore || isTyping) return undefined
 
     autoRef.current = window.setTimeout(() => {
       const nextMsg = SIX_DAY_CHAT[visibleCount]
@@ -78,7 +80,7 @@ export default function SixDaysChat() {
     }, 1150)
 
     return () => window.clearTimeout(autoRef.current)
-  }, [autoPlay, hasMore, isTyping, visibleCount])
+  }, [isInView, autoPlay, hasMore, isTyping, visibleCount])
 
   useEffect(
     () => () => {
@@ -124,6 +126,7 @@ export default function SixDaysChat() {
   return (
     <section
       id="six-days"
+      ref={sectionRef}
       className="relative bg-gradient-to-b from-cream-50 via-cream-100 to-beige-200/50 px-5 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-2xl">

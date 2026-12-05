@@ -37,7 +37,7 @@ export const SIX_DAY_CHAT = [
     id: 'm1-b',
     day: 'Day 1 — The Introduction Question',
     sender: 'me',
-    text: 'Noii konhi le boring juniors ka intro but i am interested in taking your intro and will aslo give you my intro.',
+    text: 'Noii konhi le boring juniors ka intro but i am interested in taking your intro and will give you my intro as well.',
     typing: true,
     note: 'Priorities were clearly sorted that day.',
     reaction: '😼',
